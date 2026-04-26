@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin · Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <form class="auth-card" id="login-form">
+      <div class="icon-circle">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <rect x="5" y="11" width="14" height="9" rx="2.5" stroke="#c98a82" stroke-width="1.6" fill="#fff"/>
+          <path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#c98a82" stroke-width="1.6" fill="none"/>
+          <circle cx="12" cy="15.5" r="1.4" fill="#c98a82"/>
+        </svg>
+      </div>
+      <h2>Welcome back</h2>
+      <p class="muted">Sign in to manage the portfolio.</p>
+
+      <div id="err" class="error-msg" style="display:none"></div>
+
+      <div class="field">
+        <label for="pw">Password</label>
+        <input type="password" id="pw" placeholder="••••••••" required autofocus />
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center">
+        Sign in
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <p class="muted" style="margin-top:24px; font-size:0.82rem">
+        First time? Default password is <code style="background:var(--cream-deep); padding:2px 8px; border-radius:6px">admin123</code>
+      </p>
+
+      <p style="margin-top:18px"><a href="/" class="muted" style="font-size:0.85rem">← Back to site</a></p>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const err = document.getElementById('err');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.style.display = 'none';
+      const password = document.getElementById('pw').value;
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Login failed');
+        window.location.href = '/admin';
+      } catch (e) {
+        err.textContent = e.message;
+        err.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
