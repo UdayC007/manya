@@ -4,133 +4,266 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio</title>
+  <meta name="description" content="A small archive of selected work — design, illustration, and stories told softly." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,30..100;1,9..144,300..600,30..100&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="/css/style.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c98a82' d='M16 28C8 22 3 17 3 11.5 3 7.4 6.4 4 10.5 4c2.4 0 4.6 1.2 5.5 3 .9-1.8 3.1-3 5.5-3C25.6 4 29 7.4 29 11.5 29 17 24 22 16 28z'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23b56e64' d='M16 28C8 22 3 17 3 11.5 3 7.4 6.4 4 10.5 4c2.4 0 4.6 1.2 5.5 3 .9-1.8 3.1-3 5.5-3C25.6 4 29 7.4 29 11.5 29 17 24 22 16 28z'/%3E%3C/svg%3E">
 </head>
 <body>
 
-  <!-- glass nav -->
+  <!-- NAV -->
   <header class="site-header">
-    <nav class="nav">
-      <a href="/" class="nav-brand">
+    <nav class="nav" id="nav">
+      <a href="/" class="brand">
         <span class="brand-mark">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M12 21s-7-4.5-7-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 19 11c0 5.5-7 10-7 10z" stroke="#c98a82" stroke-width="1.6" fill="#fff" stroke-linejoin="round"/>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 21s-7-4.5-7-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 19 11c0 5.5-7 10-7 10z" stroke="#b56e64" stroke-width="1.6" fill="#fff" stroke-linejoin="round"/>
           </svg>
         </span>
         <span id="nav-name">Portfolio</span>
       </a>
       <div class="nav-links">
         <a href="#work" class="nav-link hide-mobile">Work</a>
+        <a href="#process" class="nav-link hide-mobile">Process</a>
         <a href="#about" class="nav-link hide-mobile">About</a>
-        <a href="/admin" class="nav-cta">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-            <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zM4 21a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <a href="#contact" class="nav-cta">
+          Let's talk
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          Admin
         </a>
       </div>
     </nav>
   </header>
 
-  <!-- hero -->
+  <!-- HERO -->
   <section class="container hero">
-    <div class="hero-figures" aria-hidden="true">
-      <!-- floating decorative shapes (custom not stock) -->
-      <svg class="float-shape s1" viewBox="0 0 100 100"><path d="M50 5c12 18 33 18 33 38S62 95 50 95 17 63 17 43 38 23 50 5z" fill="#f4d9d4"/></svg>
-      <svg class="float-shape s2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#c98a82" stroke-width="2" stroke-dasharray="4 6"/></svg>
-      <svg class="float-shape s3" viewBox="0 0 100 100"><path d="M50 10l8 28 30 4-22 18 6 30-22-16-22 16 6-30L12 42l30-4z" fill="#e8dccb"/></svg>
-    </div>
-
-    <span class="hero-eyebrow">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="12" r="3" fill="#c98a82"/>
-        <circle cx="12" cy="12" r="9" stroke="#c98a82" stroke-width="1.4" fill="none"/>
-      </svg>
-      currently taking new projects
-    </span>
-    <h1>
-      Portfolio of <span class="accent">small wonders</span><br/>
-      &amp; soft-handed work.
-    </h1>
-    <p class="hero-tag" id="hero-tag">A space for the work I love most.</p>
-
-    <div class="hero-actions">
-      <a href="#work" class="btn btn-primary">
-        See the work
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a href="#about" class="btn btn-ghost">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 19 11c0 5.5-7 10-7 10z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-        A little about me
-      </a>
-    </div>
-  </section>
-
-  <!-- work -->
-  <section id="work" class="container section">
-    <div class="section-head">
+    <div class="hero-grid">
       <div>
-        <div class="eyebrow">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h10M4 18h16" stroke="#c98a82" stroke-width="1.6" stroke-linecap="round"/></svg>
-          The Collection
-        </div>
-        <h2>Selected <span class="accent">works</span></h2>
-      </div>
-      <p class="muted" style="max-width:340px">Each project here started as a quiet idea, then grew. Tap any one to see how.</p>
-    </div>
-
-    <div id="gallery" class="gallery">
-      <!-- skeleton -->
-      <div class="empty">
-        <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
-          <circle cx="30" cy="26" r="14" stroke="#d8c5ad" stroke-width="2" fill="#f4d9d4"/>
-          <path d="M14 50c2-7 9-12 16-12s14 5 16 12" stroke="#d8c5ad" stroke-width="2" stroke-linecap="round" fill="none"/>
-        </svg>
-        <h3>Loading the wonderful…</h3>
-        <p>Fetching projects.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- about -->
-  <section id="about" class="container section">
-    <div class="about">
-      <div class="about-card">
-        <div class="eyebrow" style="margin-bottom:14px">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.4 5.6L20 9l-4.5 4 1.4 6.2L12 16.7 7.1 19.2 8.5 13 4 9l5.6-.4z" fill="#c98a82"/></svg>
-          About
-        </div>
-        <h2 style="margin-bottom:18px">A little hello, <span class="accent">from me</span></h2>
-        <p id="about-text">Hi, I am a designer, maker, and student exploring colour, form, and story.</p>
-
-        <div class="about-stats">
-          <div class="stat"><div class="num" id="stat-projects">0</div><div class="lbl">Projects shown</div></div>
-          <div class="stat"><div class="num">∞</div><div class="lbl">Cups of chai</div></div>
+        <span class="hero-eyebrow reveal">
+          <span class="eyebrow"><span class="dot"></span></span>
+          available for new work · 2026
+        </span>
+        <h1 class="hero-title reveal delay-1">
+          Soft-handed work,<br/>
+          told with <span class="accent">care</span>.
+        </h1>
+        <p class="hero-tag reveal delay-2" id="hero-tag">
+          A small archive of design, illustration, and the slow
+          ideas I've been lucky enough to make real.
+        </p>
+        <div class="hero-actions reveal delay-3">
+          <a href="#work" class="btn btn-primary">
+            See the work
+            <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#about" class="btn btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 8v5l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            A little about me
+          </a>
         </div>
       </div>
 
-      <div class="about-image">
-        <div class="deco">
-          <svg width="120" height="120" viewBox="0 0 24 24" fill="none">
-            <path d="M12 21s-7-4.5-7-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 19 11c0 5.5-7 10-7 10z" stroke="#fff" stroke-width="1" fill="rgba(255,255,255,0.3)"/>
+      <div class="hero-portrait reveal delay-2">
+        <span class="tag">Studio · 2024</span>
+        <div class="glyph">
+          <!-- editorial decorative svg, not generic icon -->
+          <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <path d="M100 30c30 35 65 35 65 75s-35 65-65 65-65-25-65-65 35-40 65-75z" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" fill="rgba(255,255,255,0.18)"/>
+            <circle cx="100" cy="110" r="22" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" fill="rgba(255,255,255,0.18)"/>
+            <path d="M65 145c5-20 65-20 70 0" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </div>
+        <span class="pill">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="#a8b29a"/>
+          </svg>
+          open for collaborations
+        </span>
       </div>
     </div>
   </section>
 
+  <!-- MARQUEE -->
+  <section class="marquee">
+    <div class="marquee-track" id="marquee">
+      <!-- duplicated by JS for seamless loop -->
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="container section">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow" style="margin-bottom:14px"><span class="dot"></span>The collection</div>
+        <h2>Selected <span class="accent">works</span>, made slowly.</h2>
+      </div>
+      <p class="meta">Each piece here started as a small idea on the back of a notebook, then grew. Tap any one to read its story.</p>
+    </div>
+
+    <div id="bento" class="bento"></div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="container section">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow" style="margin-bottom:14px"><span class="dot"></span>How I work</div>
+        <h2>Four small <span class="accent">rituals</span>.</h2>
+      </div>
+      <p class="meta">My process isn't fancy — it's mostly looking carefully, sketching badly, then trying again until it feels honest.</p>
+    </div>
+
+    <div class="process">
+      <div class="p-card reveal">
+        <div class="num">i.</div>
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 4l1.7 4.5L18 10l-4 3.2L15 18l-3-2.5L9 18l1-4.8L6 10l4.3-1.5z" stroke="#b56e64" stroke-width="1.5" stroke-linejoin="round" fill="rgba(181,110,100,0.08)"/>
+          </svg>
+        </div>
+        <h3>Listen first</h3>
+        <p>Every project starts with a long, slow conversation. What is this <em>really</em> about?</p>
+      </div>
+
+      <div class="p-card reveal delay-1">
+        <div class="num">ii.</div>
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 19l4-1 9-9-3-3-9 9-1 4z" stroke="#b56e64" stroke-width="1.5" stroke-linejoin="round" fill="rgba(181,110,100,0.08)"/>
+            <path d="M14 6l3 3" stroke="#b56e64" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Sketch loosely</h3>
+        <p>Pencil on cheap paper. Twenty quick options before I let myself fall in love with one.</p>
+      </div>
+
+      <div class="p-card reveal delay-2">
+        <div class="num">iii.</div>
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" stroke="#b56e64" stroke-width="1.5" fill="rgba(181,110,100,0.08)"/>
+            <path d="M8 12h8M12 8v8" stroke="#b56e64" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Refine carefully</h3>
+        <p>Tiny choices. The right cream, a 2-pixel shift, the exact right serif curve.</p>
+      </div>
+
+      <div class="p-card reveal delay-3">
+        <div class="num">iv.</div>
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 11l9-8 9 8M5 10v10h14V10" stroke="#b56e64" stroke-width="1.5" stroke-linejoin="round" fill="rgba(181,110,100,0.08)"/>
+            <path d="M10 20v-6h4v6" stroke="#b56e64" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3>Send it home</h3>
+        <p>A piece is done when it has a place to belong — a shelf, a screen, a reader.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="container section">
+    <div class="about">
+      <div class="about-img reveal">
+        <div class="frame"></div>
+        <div class="glyph">
+          <svg width="160" height="160" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <ellipse cx="100" cy="80" rx="35" ry="42" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" fill="rgba(255,255,255,0.2)"/>
+            <path d="M40 180c10-40 50-50 60-50s50 10 60 50" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" fill="rgba(255,255,255,0.15)" stroke-linecap="round"/>
+            <circle cx="88" cy="78" r="2" fill="rgba(255,255,255,0.8)"/>
+            <circle cx="112" cy="78" r="2" fill="rgba(255,255,255,0.8)"/>
+            <path d="M93 95c4 4 10 4 14 0" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <span class="signature" id="about-sig">— with care</span>
+      </div>
+
+      <div class="about-text reveal delay-1">
+        <div class="eyebrow" style="margin-bottom:18px"><span class="dot"></span>About</div>
+        <h2>Hello, <span class="accent">I'm here</span> to make small, kind things.</h2>
+        <p id="about-text">
+          I'm a designer and student living between sketchbooks and screens. I love
+          editorial layouts, slow type, the colour of late afternoon, and projects
+          that take their time. This little corner is where I gather the work I love
+          most.
+        </p>
+
+        <div class="about-stats">
+          <div class="stat">
+            <div class="num" id="stat-projects">0</div>
+            <div class="lbl">Projects shown</div>
+          </div>
+          <div class="stat">
+            <div class="num">3+</div>
+            <div class="lbl">Years studying</div>
+          </div>
+          <div class="stat">
+            <div class="num">∞</div>
+            <div class="lbl">Cups of chai</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" class="container section tight">
+    <div class="cta reveal">
+      <h2>Have something <span class="accent" style="color:var(--pink-veil)">soft</span> to make? Let's talk.</h2>
+      <p>I'm taking on a few new projects this season. Editorial design, branding for small studios, illustration commissions — all welcome.</p>
+      <a href="mailto:hello@example.com" class="btn btn-primary">
+        Say hello
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
   <footer class="site-footer">
-    <div>made with <span class="heart">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px"><path d="M12 21s-7-4.5-7-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
-    </span> &amp; quiet mornings · <span id="foot-name">Portfolio</span></div>
-    <div class="footer-links">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="/admin">Admin</a>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <h3 id="foot-brand">Portfolio</h3>
+          <p>A small studio for editorial design, illustration, and slow ideas. Based in a quiet apartment with very good light.</p>
+        </div>
+        <div class="foot-col">
+          <h5>Site</h5>
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="foot-col">
+          <h5>Elsewhere</h5>
+          <a href="mailto:hello@example.com">Email</a>
+          <a href="#" target="_blank" rel="noopener">Instagram</a>
+          <a href="#" target="_blank" rel="noopener">Are.na</a>
+        </div>
+      </div>
+
+      <div class="foot-bottom">
+        <div>© <span id="year">2026</span> · <span id="foot-name">Portfolio</span></div>
+        <div>Made with
+          <span class="heart">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
+          </span>
+          and quiet mornings
+        </div>
+      </div>
     </div>
   </footer>
 

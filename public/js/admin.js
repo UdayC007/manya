@@ -13,6 +13,7 @@ const tabs = document.querySelectorAll('.tab');
 const panels = {
   projects: document.getElementById('panel-projects'),
   new:      document.getElementById('panel-new'),
+  photos:   document.getElementById('panel-photos'),
   settings: document.getElementById('panel-settings'),
 };
 
@@ -23,6 +24,7 @@ function switchTab(name) {
   Object.entries(panels).forEach(([k, el]) => el.style.display = (k === name ? '' : 'none'));
   if (name === 'projects') loadProjects();
   if (name === 'settings') loadSite();
+  if (name === 'photos')   loadPhotos();
   if (name === 'new' && !document.getElementById('edit-id').value) resetForm(false);
 }
 
@@ -265,6 +267,76 @@ document.getElementById('pw-form').addEventListener('submit', async (e) => {
   } catch (e) {
     msg.innerHTML = `<div class="error-msg">${escapeHtml(e.message)}</div>`;
   }
+});
+
+// Photos --------------------------------------------------------------
+const PHOTO_SLOTS = ['hero', 'about', 'brand'];
+
+async function loadPhotos() {
+  try {
+    const r = await fetch('/api/site');
+    const s = await r.json();
+    const photos = s.photos || {};
+    PHOTO_SLOTS.forEach(slot => renderPhotoSlot(slot, photos[slot]));
+  } catch (e) {
+    document.getElementById('photos-msg').innerHTML = `<div class="error-msg">${escapeHtml(e.message)}</div>`;
+  }
+}
+
+function renderPhotoSlot(slot, url) {
+  const frame = document.querySelector(`.photo-slot[data-slot="${slot}"] .slot-frame`);
+  if (!frame) return;
+  if (url) {
+    frame.innerHTML = `<img src="${escapeHtml(url)}?t=${Date.now()}" alt="" />`;
+  } else {
+    const icon = slot === 'brand'
+      ? '<svg width="36" height="36" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.8" stroke="currentColor" stroke-width="1.6"/><path d="M7 18c1-2.5 3-3.5 5-3.5s4 1 5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+      : slot === 'about'
+      ? '<svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="11" r="1.6" fill="currentColor"/><path d="M3 17l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>'
+      : '<svg width="36" height="36" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c1.5-4 4-6 7-6s5.5 2 7 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    frame.innerHTML = `<div class="empty-glyph">${icon}<span>Click to upload</span></div>`;
+  }
+}
+
+PHOTO_SLOTS.forEach(slot => {
+  const input = document.getElementById('photo-' + slot);
+  if (!input) return;
+  input.addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const fd = new FormData();
+    fd.append('image', file);
+    const msg = document.getElementById('photos-msg');
+    msg.innerHTML = '';
+    try {
+      const r = await fetch('/api/photos/' + slot, { method: 'PUT', body: fd });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Upload failed');
+      renderPhotoSlot(slot, data.url);
+      msg.innerHTML = `<div class="success-msg">${slot[0].toUpperCase() + slot.slice(1)} photo updated.</div>`;
+    } catch (err) {
+      msg.innerHTML = `<div class="error-msg">${escapeHtml(err.message)}</div>`;
+    }
+    input.value = '';
+  });
+});
+
+document.querySelectorAll('[data-remove]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const slot = btn.dataset.remove;
+    if (!confirm(`Remove the ${slot} photo?`)) return;
+    const msg = document.getElementById('photos-msg');
+    msg.innerHTML = '';
+    try {
+      const r = await fetch('/api/photos/' + slot, { method: 'DELETE' });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Delete failed');
+      renderPhotoSlot(slot, null);
+      msg.innerHTML = '<div class="success-msg">Photo removed.</div>';
+    } catch (err) {
+      msg.innerHTML = `<div class="error-msg">${escapeHtml(err.message)}</div>`;
+    }
+  });
 });
 
 // Init

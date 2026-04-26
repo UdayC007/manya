@@ -25,11 +25,18 @@ if (!fs.existsSync(CONFIG_FILE)) {
     ownerName: 'Your Name',
     tagline: 'A space for the work I love most.',
     about: 'Hi, I am a designer, maker, and student exploring colour, form, and story. This little corner gathers the projects that have shaped my creative journey so far.',
+    photos: { hero: null, about: null, brand: null },
     sessionSecret: crypto.randomBytes(32).toString('hex')
   }, null, 2));
 }
 
-const config = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf-8'));
+let config = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf-8'));
+if (!config.photos) {
+  config.photos = { hero: null, about: null, brand: null };
+  fs.writeFileSync(CONFIG_FILE, JSON.stringify(config, null, 2));
+}
+
+const PHOTO_SLOTS = ['hero', 'about', 'brand'];
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -86,7 +93,13 @@ app.get('/api/projects/:id', (req, res) => {
 
 app.get('/api/site', (req, res) => {
   const c = readConfig();
-  res.json({ siteName: c.siteName, ownerName: c.ownerName, tagline: c.tagline, about: c.about });
+  res.json({
+    siteName: c.siteName,
+    ownerName: c.ownerName,
+    tagline: c.tagline,
+    about: c.about,
+    photos: c.photos || { hero: null, about: null, brand: null }
+  });
 });
 
 // Auth
@@ -131,6 +144,38 @@ app.post('/api/password', requireAuth, (req, res) => {
     return res.status(400).json({ error: 'New password must be at least 6 characters' });
   }
   c.adminPasswordHash = bcrypt.hashSync(newPw, 10);
+  writeConfig(c);
+  res.json({ ok: true });
+});
+
+// Photo slots (hero / about / brand)
+app.put('/api/photos/:slot', requireAuth, upload.single('image'), (req, res) => {
+  const slot = req.params.slot;
+  if (!PHOTO_SLOTS.includes(slot)) return res.status(400).json({ error: 'Unknown slot' });
+  if (!req.file) return res.status(400).json({ error: 'No image uploaded' });
+  const c = readConfig();
+  if (!c.photos) c.photos = {};
+  const old = c.photos[slot];
+  if (old) {
+    const oldPath = path.join(__dirname, old);
+    if (fs.existsSync(oldPath)) try { fs.unlinkSync(oldPath); } catch (e) {}
+  }
+  c.photos[slot] = '/uploads/' + req.file.filename;
+  writeConfig(c);
+  res.json({ ok: true, slot, url: c.photos[slot] });
+});
+
+app.delete('/api/photos/:slot', requireAuth, (req, res) => {
+  const slot = req.params.slot;
+  if (!PHOTO_SLOTS.includes(slot)) return res.status(400).json({ error: 'Unknown slot' });
+  const c = readConfig();
+  if (!c.photos) c.photos = {};
+  const old = c.photos[slot];
+  if (old) {
+    const oldPath = path.join(__dirname, old);
+    if (fs.existsSync(oldPath)) try { fs.unlinkSync(oldPath); } catch (e) {}
+  }
+  c.photos[slot] = null;
   writeConfig(c);
   res.json({ ok: true });
 });
