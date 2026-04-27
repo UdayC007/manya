@@ -22,11 +22,12 @@ if (!fs.existsSync(PROJECTS_FILE)) fs.writeFileSync(PROJECTS_FILE, '[]');
 if (!fs.existsSync(CONFIG_FILE)) {
   fs.writeFileSync(CONFIG_FILE, JSON.stringify({
     adminPasswordHash: bcrypt.hashSync('admin123', 10),
-    siteName: 'Portfolio',
-    ownerName: 'Your Name',
-    tagline: 'A space for the work I love most.',
-    about: 'Hi, I am a designer, maker, and student exploring colour, form, and story. This little corner gathers the projects that have shaped my creative journey so far.',
+    siteName: 'Manya Studio',
+    ownerName: 'Manya',
+    tagline: 'A small archive of editorial work, illustration, and slow ideas — made carefully.',
+    about: "I'm a designer and student living between sketchbooks and screens. I love editorial layouts, slow type, the colour of late afternoon, and projects that take their time. This little corner is where I gather the work I love most.",
     photos: { hero: null, about: null, brand: null },
+    contact: { email: '', instagram: '', arena: '' },
     sessionSecret: crypto.randomBytes(32).toString('hex')
   }, null, 2));
 }
@@ -34,6 +35,10 @@ if (!fs.existsSync(CONFIG_FILE)) {
 let config = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf-8'));
 if (!config.photos) {
   config.photos = { hero: null, about: null, brand: null };
+  fs.writeFileSync(CONFIG_FILE, JSON.stringify(config, null, 2));
+}
+if (!config.contact) {
+  config.contact = { email: '', instagram: '', arena: '' };
   fs.writeFileSync(CONFIG_FILE, JSON.stringify(config, null, 2));
 }
 
@@ -99,7 +104,8 @@ app.get('/api/site', (req, res) => {
     ownerName: c.ownerName,
     tagline: c.tagline,
     about: c.about,
-    photos: c.photos || { hero: null, about: null, brand: null }
+    photos: c.photos || { hero: null, about: null, brand: null },
+    contact: c.contact || { email: '', instagram: '', arena: '' }
   });
 });
 
@@ -133,6 +139,17 @@ app.put('/api/site', requireAuth, (req, res) => {
   if (about !== undefined) c.about = about;
   writeConfig(c);
   res.json({ ok: true });
+});
+
+app.put('/api/contact', requireAuth, (req, res) => {
+  const c = readConfig();
+  if (!c.contact) c.contact = {};
+  const { email, instagram, arena } = req.body;
+  if (email !== undefined)     c.contact.email = String(email).trim();
+  if (instagram !== undefined) c.contact.instagram = String(instagram).trim().replace(/^@/, '');
+  if (arena !== undefined)     c.contact.arena = String(arena).trim();
+  writeConfig(c);
+  res.json({ ok: true, contact: c.contact });
 });
 
 app.post('/api/password', requireAuth, (req, res) => {

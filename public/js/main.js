@@ -23,7 +23,41 @@ async function loadSite() {
     if (s.about)   document.getElementById('about-text').textContent = s.about;
     if (s.ownerName) document.getElementById('about-sig').textContent = '— ' + s.ownerName;
     applyPhotos(s.photos || {});
+    applyContact(s.contact || {});
   } catch (e) {}
+}
+
+function applyContact(c) {
+  // CTA button — only show if email is set, otherwise hide
+  const cta = document.getElementById('cta-hello');
+  if (cta) {
+    if (c.email) {
+      cta.href = 'mailto:' + c.email;
+      cta.style.display = '';
+    } else {
+      cta.style.display = 'none';
+    }
+  }
+
+  // Footer "Elsewhere" — render only the links that have values
+  const wrap = document.getElementById('foot-elsewhere');
+  if (!wrap) return;
+  const links = [];
+  if (c.email) {
+    links.push(`<a href="mailto:${escapeHtml(c.email)}">Email</a>`);
+  }
+  if (c.instagram) {
+    const handle = String(c.instagram).replace(/^@/, '');
+    links.push(`<a href="https://instagram.com/${escapeHtml(handle)}" target="_blank" rel="noopener">Instagram</a>`);
+  }
+  if (c.arena) {
+    const v = String(c.arena);
+    const href = /^https?:\/\//i.test(v) ? v : 'https://www.are.na/' + v.replace(/^@/, '');
+    links.push(`<a href="${escapeHtml(href)}" target="_blank" rel="noopener">Are.na</a>`);
+  }
+  wrap.innerHTML = links.length
+    ? links.join('')
+    : '<span class="muted small">Add socials in admin →</span>';
 }
 
 function applyPhotos(photos) {

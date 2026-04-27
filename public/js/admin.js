@@ -221,8 +221,35 @@ async function loadSite() {
     document.getElementById('s-ownerName').value = s.ownerName || '';
     document.getElementById('s-tagline').value   = s.tagline   || '';
     document.getElementById('s-about').value     = s.about     || '';
+    const c = s.contact || {};
+    const ce = document.getElementById('c-email');     if (ce) ce.value = c.email || '';
+    const ci = document.getElementById('c-instagram'); if (ci) ci.value = c.instagram || '';
+    const ca = document.getElementById('c-arena');     if (ca) ca.value = c.arena || '';
   } catch (e) {}
 }
+
+const contactForm = document.getElementById('contact-form');
+if (contactForm) contactForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('settings-msg');
+  msg.innerHTML = '';
+  try {
+    const r = await fetch('/api/contact', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email:     document.getElementById('c-email').value,
+        instagram: document.getElementById('c-instagram').value,
+        arena:     document.getElementById('c-arena').value,
+      })
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'Save failed');
+    msg.innerHTML = '<div class="success-msg">Socials saved.</div>';
+  } catch (e) {
+    msg.innerHTML = `<div class="error-msg">${escapeHtml(e.message)}</div>`;
+  }
+});
 
 document.getElementById('site-form').addEventListener('submit', async (e) => {
   e.preventDefault();
