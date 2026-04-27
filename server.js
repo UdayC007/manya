@@ -9,8 +9,9 @@ const crypto = require('crypto');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const DATA_DIR = path.join(__dirname, 'data');
-const UPLOAD_DIR = path.join(__dirname, 'uploads');
+const STORAGE_DIR = process.env.STORAGE_DIR || __dirname;
+const DATA_DIR = process.env.DATA_DIR || path.join(STORAGE_DIR, 'data');
+const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(STORAGE_DIR, 'uploads');
 const PROJECTS_FILE = path.join(DATA_DIR, 'projects.json');
 const CONFIG_FILE = path.join(DATA_DIR, 'config.json');
 
